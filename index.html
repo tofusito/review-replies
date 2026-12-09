@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Respuestas a reseñas de Google · Demo</title>
+<meta name="description" content="Demo estática que prepara borradores de respuesta a reseñas de Google para pymes. Sin servidor y sin IA.">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⭐</text></svg>">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <div class="brand"><span class="logo" aria-hidden="true">★</span><span data-i18n="brand">Respuestas a reseñas</span></div>
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button type="button" data-lang="es" lang="es" aria-pressed="true">ES</button>
+      <button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1 data-i18n="title">Borradores de respuesta a tus reseñas de Google</h1>
+    <p class="lead" data-i18n="lead">Pega la reseña, elige las estrellas y el tono, y recibe 3 borradores para revisar y copiar. Todo se hace en tu navegador: nada se envía a ningún servidor.</p>
+  </section>
+
+  <div class="grid">
+    <form id="form" class="card" novalidate>
+      <h2 data-i18n="formTitle">1. La reseña</h2>
+
+      <div class="examples">
+        <span class="examples-label" data-i18n="tryExample">Probar ejemplo:</span>
+        <button type="button" class="chip" data-example="0"></button>
+        <button type="button" class="chip" data-example="1"></button>
+        <button type="button" class="chip" data-example="2"></button>
+      </div>
+
+      <label for="review" data-i18n="reviewLabel">Texto de la reseña</label>
+      <textarea id="review" rows="6" maxlength="3000"></textarea>
+      <p id="reviewError" class="error" hidden data-i18n="reviewError">Escribe o pega el texto de la reseña.</p>
+
+      <div class="row">
+        <div>
+          <label for="customer" data-i18n="customerLabel">Nombre del cliente <span class="opt" data-i18n="optional">(opcional)</span></label>
+          <input id="customer" type="text" maxlength="60" autocomplete="off">
+        </div>
+        <div>
+          <label for="business" data-i18n="businessLabel">Nombre del negocio</label>
+          <input id="business" type="text" maxlength="80" autocomplete="off">
+        </div>
+      </div>
+
+      <fieldset class="stars-field">
+        <legend data-i18n="starsLabel">Estrellas</legend>
+        <div class="stars" id="stars" role="radiogroup"></div>
+      </fieldset>
+
+      <div class="row">
+        <div>
+          <label for="type" data-i18n="typeLabel">Tipo de negocio</label>
+          <select id="type">
+            <option value="restaurant"></option>
+            <option value="clinic"></option>
+            <option value="workshop"></option>
+            <option value="hairdresser"></option>
+            <option value="shop"></option>
+            <option value="lodging"></option>
+          </select>
+        </div>
+        <div>
+          <span class="label" id="toneLabel" data-i18n="toneLabel">Tono</span>
+          <div class="seg" role="radiogroup" aria-labelledby="toneLabel">
+            <label><input type="radio" name="tone" value="friendly" checked><span data-i18n="toneFriendly">Cercano</span></label>
+            <label><input type="radio" name="tone" value="formal"><span data-i18n="toneFormal">Formal</span></label>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="primary" data-i18n="generate">Generar borradores</button>
+        <button type="button" id="clear" class="secondary" data-i18n="clear">Limpiar</button>
+      </div>
+    </form>
+
+    <section class="card results" aria-labelledby="resultsTitle">
+      <h2 id="resultsTitle" data-i18n="resultsTitle">2. Borradores</h2>
+      <div id="warning" class="warning" role="alert" hidden>
+        <strong data-i18n="warningTitle">Revisa antes de publicar.</strong>
+        <span data-i18n="warningText"></span>
+      </div>
+      <p id="empty" class="empty" data-i18n="empty">Aquí aparecerán 3 borradores cuando pulses «Generar borradores».</p>
+      <div id="topics" class="topics" hidden></div>
+      <div id="drafts" class="drafts"></div>
+      <p class="privacy" data-i18n="privacy">La reseña no sale de tu navegador. La demo no publica nada en Google.</p>
+    </section>
+  </div>
+
+  <section class="how card">
+    <h2 data-i18n="howTitle">Cómo sacar partido a los borradores</h2>
+    <ul>
+      <li data-i18n="how1">Elige el que mejor suene y añade un detalle concreto de la reseña (un plato, la persona que atendió).</li>
+      <li data-i18n="how2">No uses el mismo texto en todas las respuestas: Google y tus clientes lo notan.</li>
+      <li data-i18n="how3">En reseñas negativas, responde con calma y lleva la conversación a privado. No discutas en público.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap"><span data-i18n="footer">Demo by Manu · tofusito</span></div>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
